@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace PlanMyTrip.Pages
+namespace PlanMyTrip.PlanMyTrip.Pages
 {
     public class IndexModel : PageModel
     {
