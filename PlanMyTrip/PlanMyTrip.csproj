@@ -7,14 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Domain\Models\User.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Include="Domain\Models\User.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.1.0" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.5" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.5" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.5">
@@ -25,12 +19,11 @@
 
   <ItemGroup>
     <Folder Include="DAL\Interfaces\" />
-    <Folder Include="PlanMyTrip\Pages\Flights\" />
-    <Folder Include="PlanMyTrip\Pages\Expense\" />
-    <Folder Include="PlanMyTrip\Pages\Destination\" />
-    <Folder Include="PlanMyTrip\Pages\Activity\" />
-    <Folder Include="PlanMyTrip\Pages\Trips\" />
-    <Folder Include="BLL\" />
+    <Folder Include="Pages\Flights\" />
+    <Folder Include="Pages\Expense\" />
+    <Folder Include="Pages\Destination\" />
+    <Folder Include="Pages\Activity\" />
+    <Folder Include="Pages\Trips\" />
   </ItemGroup>
 
 </Project>

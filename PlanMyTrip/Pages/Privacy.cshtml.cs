@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace PlanMyTrip.PlanMyTrip.Pages
+namespace PlanMyTrip.Pages
 {
     public class PrivacyModel : PageModel
     {
