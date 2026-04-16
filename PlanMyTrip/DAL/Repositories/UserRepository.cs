@@ -13,7 +13,7 @@ namespace PlanMyTrip.DAL.Repositories
         }
        
 
-        public User? GetByEmail(string email) //System looks for the user, if the user is found, it returns a User object; if not, it returns null.
+        public User? GetByEmail(string email) //System looks for the user, if the user is found, it returns a User object; if not, it returns null.   The "?" means that the user object can be nullable.
         {
             
             using var connection = new SqlConnection(_connectionString);

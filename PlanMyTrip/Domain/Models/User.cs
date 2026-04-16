@@ -18,7 +18,7 @@ namespace PlanMyTrip.Domain.Models
 		[Required]
 		[EmailAddress]
 		public string Email { get; private set; }
-
+		
 		public Role Role { get; private set; }
 
 		[Required]
