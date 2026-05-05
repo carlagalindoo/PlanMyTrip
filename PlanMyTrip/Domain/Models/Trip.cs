@@ -40,5 +40,15 @@ namespace PlanMyTrip.Domain.Models
                 _budget = value;
             }
         }
+
+        public Trip(int id, int userId, string title, DateOnly startDate, DateOnly endDate, decimal budget)
+        {
+            Id = id;
+            UserId = userId;
+            Title = title;
+            StartDate = startDate;
+            EndDate = endDate;
+            Budget = budget;
+        }
     }
 }

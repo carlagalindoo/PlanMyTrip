@@ -2,10 +2,11 @@
 
 namespace PlanMyTrip.Domain.Models
 {
-    public class Destination
+    public class Destination 
     {
         public int Id { get; private set; }
         public int TripId { get; set; }
+
         [Required]
         public string Name { get; set; }
         [Required]
