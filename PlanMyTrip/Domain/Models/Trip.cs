@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-
+using System.Linq;
 namespace PlanMyTrip.Domain.Models
 {
     public class Trip
@@ -17,7 +17,7 @@ namespace PlanMyTrip.Domain.Models
 
         [Required]
         public DateOnly StartDate { get; set; }
-
+        public List<TripItem> Items { get; set; } = new List<TripItem>();
         public DateOnly EndDate
         {
             get { return _endDate; }
@@ -39,6 +39,11 @@ namespace PlanMyTrip.Domain.Models
                 if (value < 0) throw new ArgumentException("Budget cannot be negative");
                 _budget = value;
             }
+        }
+        public decimal GetTotalSpent()
+        {
+           
+            return Items.Sum(item => item.GetCost());
         }
 
         public Trip(int id, int userId, string title, DateOnly startDate, DateOnly endDate, decimal budget)

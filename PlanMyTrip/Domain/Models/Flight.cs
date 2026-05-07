@@ -1,11 +1,11 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using PlanMyTrip.Domain.Interfaces;
 
 namespace PlanMyTrip.Domain.Models
 {
-    public class Flight 
+    public class Flight : TripItem
     {
-        public int Id { get; private set; }
-        public int TripId { get; set; }
+      
         public string FlightNumber { get; set; }
         [Required]
         public string Origin { get; set; }
@@ -13,5 +13,9 @@ namespace PlanMyTrip.Domain.Models
         public string Destination { get; set; }
         public DateTime Date { get; set; }
         public decimal Price { get; set; }
+        public override decimal GetCost()
+        {
+            return Price;
+        }
     }
 }
