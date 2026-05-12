@@ -10,7 +10,7 @@ namespace PlanMyTrip.BLL.Services
         private readonly ITripRepository tripRepository;
         private readonly IExpenseRepository expenseRepository;
 
-        public TripService(ITripRepository tripRepository)
+        public TripService(ITripRepository tripRepository, IExpenseRepository expenseRepository)
         {
             this.tripRepository = tripRepository;
             this.expenseRepository = expenseRepository;

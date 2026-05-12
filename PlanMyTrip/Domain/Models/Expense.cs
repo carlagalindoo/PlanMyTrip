@@ -5,11 +5,20 @@ namespace PlanMyTrip.Domain.Models
 {
     public class Expense : TripItem
     {
-        public int Id { get; private set; }
-        public int TripId { get; set; }
+       
         public decimal Amount { get; set; }
         public DateOnly Date { get; set; }
         public Category Category { get; set; }
+
+        public Expense(int id, decimal amount, DateOnly date, Category category) 
+        {
+            this.Id = id;
+        
+            this.Amount = amount;
+            this.Date = date;
+            this.Category = category;
+        }// constructor to initialize the properties of the Expense class, we dont include tripid because it will be set when we add the expense to a trip
+  
 
         public override decimal GetCost()
         {
@@ -24,4 +33,8 @@ namespace PlanMyTrip.Domain.Models
         Transportation,
 
     }
+
+ 
+  
+   
 }

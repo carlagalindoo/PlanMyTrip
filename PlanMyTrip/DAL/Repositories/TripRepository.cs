@@ -22,7 +22,7 @@ namespace PlanMyTrip.DAL.Repositories
             using var command = new SqlCommand("SELECT Id, UserId, Title, StartDate, EndDate, Budget  FROM Trip WHERE Id = @id", connection);
             command.Parameters.AddWithValue("@id", id); //Fill the id parameter with the id value
             using var reader = command.ExecuteReader();// Execute the command and get a reader to read the results
-            if (reader.Read())
+            while (reader.Read()) //use while and not if because we want to read all the results, if we put if , it will only read the first result
             {
                 var userId = (int)reader["UserId"];
                 var title = reader["Title"].ToString();
@@ -75,5 +75,26 @@ namespace PlanMyTrip.DAL.Repositories
         }
 
 
-    } 
-}
+        public List<Trip> GetAllByUserId(int userId)
+        {
+            var trips = new List<Trip>();
+            using var connection = new SqlConnection(_connectionString);
+            connection.Open();
+            using var command = new SqlCommand("SELECT Id, UserId, Title, StartDate, EndDate, Budget FROM Trip WHERE UserId = @userId", connection);
+            command.Parameters.AddWithValue("@userId", userId);
+            using var reader = command.ExecuteReader();
+            while (reader.Read()) //while because they are multiple trips
+            {
+                var id = (int)reader["Id"];
+                var title = reader["Title"].ToString();
+                var startDate = DateOnly.FromDateTime((DateTime)reader["StartDate"]);
+                var endDate = DateOnly.FromDateTime((DateTime)reader["EndDate"]);
+                var budget = (decimal)reader["Budget"];
+                trips.Add(new Trip(id, userId, title, startDate, endDate, budget));
+            }
+            return trips;
+        }
+
+
+        }
+    }

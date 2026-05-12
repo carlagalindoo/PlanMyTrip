@@ -10,7 +10,7 @@ namespace PlanMyTrip.Domain.Interfaces
         
 
        
-        decimal GetCost(); public interface ITripItem;
+        decimal GetCost(); 
     } 
     
 }
