@@ -17,5 +17,15 @@ namespace PlanMyTrip.Domain.Models
         {
             return Price;
         }
+
+        public Flight(int id, string flightNumber, string origin, string destination, DateTime date, decimal price)
+        {
+            this.Id = id;
+            this.FlightNumber = flightNumber;
+            this.Origin = origin;
+            this.Destination = destination;
+            this.Date = date;
+            this.Price = price;
+        }
     }
 }

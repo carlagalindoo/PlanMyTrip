@@ -5,8 +5,7 @@ namespace PlanMyTrip.Domain.Models
 {
     public class Destination : TripItem
     {
-        public int Id { get; private set; }
-        public int TripId { get; set; }
+        
 
         [Required]
         public string Name { get; set; }

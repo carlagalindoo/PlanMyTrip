@@ -29,7 +29,7 @@ namespace PlanMyTrip.Domain.Models
     {
         Food,
         Accommodation,
-        Activities,
+        Other,
         Transportation,
 
     }

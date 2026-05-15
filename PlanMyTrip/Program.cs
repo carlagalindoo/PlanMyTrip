@@ -13,9 +13,14 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 
 // DAL
 builder.Services.AddScoped<IUserRepository>(x => new UserRepository(connectionString!));
+builder.Services.AddScoped<ITripRepository>(x => new TripRepository(connectionString!));
+builder.Services.AddScoped<IExpenseRepository>(x => new ExpenseRepository(connectionString!));
+
 
 // BLL
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<TripService>();
+builder.Services.AddScoped<ExpenseService>();
 
 // Autenticación por cookies
 builder.Services.AddAuthentication("Cookies")
