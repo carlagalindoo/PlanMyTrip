@@ -1,4 +1,5 @@
 ﻿using PlanMyTrip.Domain.Models;
+using System.Collections.Generic;
 
 
 namespace PlanMyTrip.Domain.Interfaces

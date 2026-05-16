@@ -13,11 +13,6 @@ namespace PlanMyTrip.Domain.Models
         public string Destination { get; set; }
         public DateTime Date { get; set; }
         public decimal Price { get; set; }
-        public override decimal GetCost()
-        {
-            return Price;
-        }
-
         public Flight(int id, string flightNumber, string origin, string destination, DateTime date, decimal price)
         {
             this.Id = id;
@@ -27,5 +22,11 @@ namespace PlanMyTrip.Domain.Models
             this.Date = date;
             this.Price = price;
         }
+        public override decimal GetCost()
+        {
+            return Price;
+        }
+
+        
     }
 }

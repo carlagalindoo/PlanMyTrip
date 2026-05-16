@@ -1,5 +1,6 @@
 ﻿using PlanMyTrip.Domain.Interfaces;
 using PlanMyTrip.Domain.Models; 
+using System.Linq;
 
 
 namespace PlanMyTrip.BLL.Services

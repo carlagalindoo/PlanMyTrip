@@ -1,6 +1,9 @@
-﻿namespace PlanMyTrip.DAL.Repositories
+﻿using PlanMyTrip.Domain.Interfaces;
+using PlanMyTrip.Domain.Models;
+
+namespace PlanMyTrip.DAL.Repositories
 {
-    public class ActivityRepository
+    public class ActivityRepository : IActivityRepository
     {
     }
 }
