@@ -6,8 +6,15 @@ using PlanMyTrip.Domain.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddSession();
 // Add services to the container.
 builder.Services.AddRazorPages();
+//builder.Services.AddRazorPages(options =>
+//{
+  //  options.Conventions.AuthorizeFolder("/");
+    //options.Conventions.AllowAnonymousToPage("/Login");
+    //options.Conventions.AllowAnonymousToPage("/Register");
+//});
 // Connection string
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
@@ -15,12 +22,14 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddScoped<IUserRepository>(x => new UserRepository(connectionString!));
 builder.Services.AddScoped<ITripRepository>(x => new TripRepository(connectionString!));
 builder.Services.AddScoped<IExpenseRepository>(x => new ExpenseRepository(connectionString!));
+builder.Services.AddScoped<IFlightRepository>(x => new FlightRepository(connectionString!));
 
 
 // BLL
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<TripService>();
 builder.Services.AddScoped<ExpenseService>();
+
 
 // Autenticación por cookies
 builder.Services.AddAuthentication("Cookies")
@@ -43,9 +52,11 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+
+app.UseSession();
+
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapRazorPages();
-
 app.Run();

@@ -10,6 +10,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Data", "Data", "{02EA681E-C
 		AppDbContext.cs = AppDbContext.cs
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnitTesting", "UnitTesting\UnitTesting.csproj", "{5E8E9A8F-CF8D-4568-970E-D5CDAC915B25}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -20,6 +22,10 @@ Global
 		{4B1A333B-C76F-45D4-B82B-22DBF114EA64}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4B1A333B-C76F-45D4-B82B-22DBF114EA64}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4B1A333B-C76F-45D4-B82B-22DBF114EA64}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5E8E9A8F-CF8D-4568-970E-D5CDAC915B25}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E8E9A8F-CF8D-4568-970E-D5CDAC915B25}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E8E9A8F-CF8D-4568-970E-D5CDAC915B25}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E8E9A8F-CF8D-4568-970E-D5CDAC915B25}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
