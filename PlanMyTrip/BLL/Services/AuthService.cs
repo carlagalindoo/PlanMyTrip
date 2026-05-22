@@ -26,18 +26,18 @@ namespace PlanMyTrip.BLL.Services
 
         public User? Login(string email, string password)
         {
-            var ExistingUser = _userRepository.GetByEmail(email);// Retrieve the user by email
-            if (ExistingUser == null)
+            var existingUser = _userRepository.GetByEmail(email);// Retrieve the user by email
+            if (existingUser == null)
             {
                 return null;
-                throw new ArgumentException("Invalid email or password");
+                
             }
 
-            if (!BCrypt.Net.BCrypt.Verify(password, ExistingUser.PasswordHash)) // Verify the password, if it doesn't match, return null
+            if (!BCrypt.Net.BCrypt.Verify(password, existingUser.PasswordHash)) // Verify the password, if it doesn't match, return null
             {
                 return null;
             }
-            return ExistingUser; //Return the user object if the password matches with the stored hash
+            return existingUser; //Return the user object if the password matches with the stored hash
         }
     }
 }

@@ -4,8 +4,8 @@ namespace PlanMyTrip.Domain.Models
 {
     public class Activity
     {
-        public int Id { get; private set; }
-        public int DestinationId { get; private set; }
+        public int Id { get;  set; }
+        public int DestinationId { get; set; }
         [Required]
         public string Name { get; set; }
         [Required]

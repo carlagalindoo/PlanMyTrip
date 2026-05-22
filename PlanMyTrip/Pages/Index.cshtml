@@ -1,10 +1,157 @@
 ﻿@page
-@model IndexModel
+@model PlanMyTrip.Pages.IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Dashboard</h2>
+
+        <a class="btn btn-primary" asp-page="/CreateTrip">
+            + Create New Trip
+        </a>
+    </div>
+
+    <!-- EXPENSES PIE CHART -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-5">
+            <div class="card shadow-sm p-4">
+                <h5 class="text-center mb-3">
+                    Expenses by Category
+                </h5>
+
+                <canvas id="expensesChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRIPS TABLE -->
+    <div class="card shadow-sm p-4 mb-4">
+        <h4 class="mb-3">Trips</h4>
+
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Title</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Budget</th>
+                    <th>Total Spent</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var trip in Model.Trips)
+                {
+                    <tr>
+                        <td>@trip.Title</td>
+                        <td>@trip.StartDate</td>
+                        <td>@trip.EndDate</td>
+                        <td>€@trip.Budget</td>
+                        <td>€@trip.GetTotalSpent()</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- EXPENSES TABLE -->
+    <div class="card shadow-sm p-4 mb-4">
+        <h4 class="mb-3">Expenses</h4>
+
+        <table class="table table-striped">
+            <thead class="table-light">
+                <tr>
+                    <th>Trip</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var trip in Model.Trips)
+                {
+                    if (Model.ExpensesByTrip.ContainsKey(trip.Id))
+                    {
+                        foreach (var exp in Model.ExpensesByTrip[trip.Id])
+                        {
+                            <tr>
+                                <td>@trip.Title</td>
+                                <td>@exp.Description</td>
+                                <td>@exp.Category</td>
+                                <td>@exp.Date</td>
+                                <td>€@exp.Amount</td>
+                            </tr>
+                        }
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- FLIGHTS TABLE -->
+    <div class="card shadow-sm p-4 mb-4">
+        <h4 class="mb-3">Flights</h4>
+
+        <table class="table table-striped">
+            <thead class="table-light">
+                <tr>
+                    <th>Trip</th>
+                    <th>Origin</th>
+                    <th>Destination</th>
+                    <th>Date</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var trip in Model.Trips)
+                {
+                    if (Model.FlightsByTrip.ContainsKey(trip.Id))
+                    {
+                        foreach (var flight in Model.FlightsByTrip[trip.Id])
+                        {
+                            <tr>
+                                <td>@trip.Title</td>
+                                <td>@flight.Origin</td>
+                                <td>@flight.Destination</td>
+                                <td>@flight.Date</td>
+                                <td>€@flight.Price</td>
+                            </tr>
+                        }
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    new Chart(document.getElementById('expensesChart'), {
+    type: 'pie',
+    data: {
+    labels: [
+    'Food',
+    'Accommodation',
+    'Transportation',
+    'Other'
+    ],
+    datasets: [{
+    data: [
+    @Model.FoodTotal,
+    @Model.AccommodationTotal,
+    @Model.TransportationTotal,
+    @Model.OtherTotal
+    ]
+    }]
+    }
+    });
+</script>
