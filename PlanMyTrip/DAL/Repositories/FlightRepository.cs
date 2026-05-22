@@ -59,7 +59,7 @@ namespace PlanMyTrip.DAL.Repositories
                 var date = (DateTime)reader["Date"];
                 var price = (decimal)reader["Price"];
                 var flight = new Flight(id,flightNumber, origin, destination, date, price);
-                flight.TripId = (int)reader["TripId"];
+                flight.TripId = (int)reader["Trip_Id"];
                 list.Add(flight);
             }
                 return list;

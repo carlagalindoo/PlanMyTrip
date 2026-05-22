@@ -34,7 +34,7 @@ namespace PlanMyTrip.DAL.Repositories
 
                 
                 var expense = new Expense(id, amount, date, category, description);
-                expense.TripId = (int)reader["TripId"];// Set the TripId property of the Expense object
+                expense.TripId = (int)reader["Trip_Id"];// Set the TripId property of the Expense object
                 expenses.Add(expense);
 
             }
@@ -70,12 +70,12 @@ namespace PlanMyTrip.DAL.Repositories
 
 
         }
-        public void Delete(Expense expense)
+        public void Delete(int id)
         {
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
             using var command = new SqlCommand("DELETE FROM Expenses WHERE Id = @Id", connection);
-            command.Parameters.AddWithValue("@Id", expense.Id); //we use addwithvalue in delete because we need to specify which expense to delete based on its Id
+            command.Parameters.AddWithValue("@Id", id); //we use addwithvalue in delete because we need to specify which expense to delete based on its Id
             command.ExecuteNonQuery();
         }
 

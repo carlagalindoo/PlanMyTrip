@@ -13,6 +13,20 @@ namespace PlanMyTrip.Pages
 
         [BindProperty]
         public Trip trip { get; set; }
+        
+    
+        [BindProperty]
+        public string Title { get; set; }
+
+        [BindProperty]
+        public DateTime StartDate { get; set; }
+
+        
+        [BindProperty]
+        public DateTime? EndDate { get; set; }
+
+        [BindProperty]
+        public decimal? Budget { get; set; }
 
         public CreateTripModel(ITripRepository tripRepository, IExpenseRepository expenseRepository, IFlightRepository flightRepository)
         {

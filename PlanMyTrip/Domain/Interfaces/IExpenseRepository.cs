@@ -8,6 +8,6 @@ namespace PlanMyTrip.Domain.Interfaces
         IEnumerable<Expense> GetByTripId(int tripId);
         void Add(Expense expense);
         void Update(Expense expense);
-        void Delete(Expense expense);
+        void Delete(int id);
     }
 }

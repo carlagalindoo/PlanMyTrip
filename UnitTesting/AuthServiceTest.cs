@@ -62,19 +62,19 @@ namespace PlanMyTrip.Tests
 
             // Act
             Assert.Throws<ArgumentException>(() =>
-            { 
-            auth.Register(
-                "Mike",
-                "john@test.com",
-                "abcdef"
-            );
+            {
+                auth.Register(
+                    "Mike",
+                    "john@test.com",
+                    "abcdef"
+                );
             });
         }
 
         [TestMethod]
         public void TestLoginSuccess()
         {
-            
+
             FakeUserRepository repo = new FakeUserRepository();
             AuthService auth = new AuthService(repo);
 
@@ -84,13 +84,13 @@ namespace PlanMyTrip.Tests
                 "123456"
             );
 
-            
+
             User? result = auth.Login(
                 "john@test.com",
                 "123456"
             );
 
-            
+
             Assert.IsNotNull(result);
             Assert.AreEqual("John", result.Name);
         }

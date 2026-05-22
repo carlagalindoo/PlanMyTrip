@@ -10,7 +10,9 @@ namespace PlanMyTrip.Tests
         private List<Expense> expenses = new List<Expense>();
         public void Add(Expense expense) { expenses.Add(expense); }
 
-        public void Delete(Expense expense)
+     
+
+        public void Delete(int id)
         {
             throw new NotImplementedException();
         }

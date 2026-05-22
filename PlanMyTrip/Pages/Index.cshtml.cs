@@ -14,7 +14,7 @@ namespace PlanMyTrip.Pages
 
         public List<Trip> Trips { get; set; } = new();
 
-        public Dictionary<int, List<Expense>> ExpensesByTrip { get; set; } = new();
+        public Dictionary<int, List<Expense>> ExpensesByTrip { get; set; } = new();//Stores the expenses for each trip
         public Dictionary<int, List<Flight>> FlightsByTrip { get; set; } = new();
 
         public IndexModel(

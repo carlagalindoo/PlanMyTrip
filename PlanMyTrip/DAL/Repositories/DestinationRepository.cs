@@ -15,7 +15,70 @@ namespace PlanMyTrip.DAL.Repositories
 
             _connectionString = connectionString;
         }
-        
 
+        public void Add(destination destination)
+        {
+          using(SqlConnection connection = new SqlConnection(_connectionString))
+          {
+              connection.Open();
+              using var command = new SqlCommand("INSERT INTO Destination (Trip_id, Name, Country, Arrival_date, departure_date) VALUES (@trip_id, @Name, @Country, @Arrival_date, @departure_date)", connection);
+              command.Parameters.AddWithValue("@trip_id", destination.TripId);
+              command.Parameters.AddWithValue("@Name", destination.Name);
+              command.Parameters.AddWithValue("@Country", destination.Country);
+              command.Parameters.AddWithValue("@Arrival_date", destination.ArrivalDate);
+              command.Parameters.AddWithValue("@departure_date", destination.DepartureDate);
+              command.ExecuteNonQuery();
+          }
+        }
+
+        public void Delete(int id)
+        {
+            using var connection = new SqlConnection(_connectionString);
+            connection.Open();
+            using var command = new SqlCommand("DELETE FROM Destination WHERE Id = @id", connection);
+            command.Parameters.AddWithValue("@id", id);
+            command.ExecuteNonQuery();
+        }
+
+        public List<destination> GetByTripId(int TripId)
+        {
+            var destinations = new List<destination>(); 
+            using var connection = new SqlConnection(_connectionString);
+            connection.Open();
+            using var command = new SqlCommand("SELECT * FROM Destination WHERE Trip_id = @trip_id", connection);
+            command.Parameters.AddWithValue("@trip_id", TripId);
+
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                var id = reader.GetInt32(reader.GetOrdinal("id"));
+                var tripId = reader.GetInt32(reader.GetOrdinal("trip_id"));
+                var name = reader.GetString(reader.GetOrdinal("name"));
+                var country = reader.GetString(reader.GetOrdinal("country"));
+                var arrivalDate = reader.GetDateTime(reader.GetOrdinal("arrival_date"));
+                var departureDate = reader.GetDateTime(reader.GetOrdinal("departure_date"));
+
+                var destination = new destination(id, tripId, name, country, DateOnly.FromDateTime(arrivalDate), DateOnly.FromDateTime(departureDate));
+                
+                destinations.Add((destination)destination);
+            
+            }
+
+            return destinations;
+        }
+
+        public void Update( destination destination)
+        {
+            using var connection = new SqlConnection(_connectionString);
+            connection.Open();
+            using var command = new SqlCommand("UPDATE Destination SET Trip_id = @trip_id, Name = @Name, Country = @Country, Arrival_date = @Arrival_date, departure_date = @departure_date WHERE Id = @id", connection);
+            
+            command.Parameters.AddWithValue("@trip_id", destination.TripId);
+            command.Parameters.AddWithValue("@Name", destination.Name);
+            command.Parameters.AddWithValue("@Country", destination.Country);
+            command.Parameters.AddWithValue("@Arrival_date", destination.ArrivalDate);
+            command.Parameters.AddWithValue("@departure_date", destination.DepartureDate);
+            command.ExecuteNonQuery();  
+        }
     }
 }
