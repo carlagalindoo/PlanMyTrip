@@ -8,43 +8,44 @@ namespace PlanMyTrip.Pages
     public class CreateTripModel : PageModel
     {
         private readonly ITripRepository _tripRepository;
-        private readonly IExpenseRepository _expenseRepository;
-        private readonly IFlightRepository _flightRepository;
 
-        [BindProperty]
-        public Trip trip { get; set; }
-        
-    
         [BindProperty]
         public string Title { get; set; }
 
         [BindProperty]
         public DateTime StartDate { get; set; }
 
-        
         [BindProperty]
-        public DateTime? EndDate { get; set; }
+        public DateTime EndDate { get; set; }
 
         [BindProperty]
-        public decimal? Budget { get; set; }
+        public decimal Budget { get; set; }
 
-        public CreateTripModel(ITripRepository tripRepository, IExpenseRepository expenseRepository, IFlightRepository flightRepository)
+        public CreateTripModel(ITripRepository tripRepository)
         {
             _tripRepository = tripRepository;
-            _expenseRepository = expenseRepository;
-            _flightRepository = flightRepository;
         }
+
+        public void OnGet() { }
 
         public IActionResult OnPost()
         {
-            trip.UserId = HttpContext.Session.GetInt32("UserId").Value;
+            int? userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+                return RedirectToPage("/LogIn");
+
+            var trip = new Trip(
+                id: 0,
+                userId: userId.Value,
+                title: Title,
+                startDate: DateOnly.FromDateTime(StartDate),
+                endDate: DateOnly.FromDateTime(EndDate),
+                budget: Budget
+            );
 
             _tripRepository.Add(trip);
 
-            return RedirectToPage("/Index");
-        }
-        public void OnGet()
-        {
+            return RedirectToPage("/TotalTrip");
         }
     }
 }

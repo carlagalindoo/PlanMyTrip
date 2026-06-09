@@ -22,9 +22,8 @@ namespace PlanMyTrip.BLL.Services
             if (trip == null)
                 throw new Exception("Trip not found");
 
-            var expenses = expenseRepository.GetByTripId(tripId);
-            return expenses.Sum(e => e.Amount);// Still have to check this logic, i have to add flight expenses
-
+            decimal total = trip.Items.Sum(item => item.GetCost());  
+            return total;
         }
     }
 }

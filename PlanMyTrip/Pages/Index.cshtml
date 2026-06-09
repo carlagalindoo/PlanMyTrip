@@ -29,6 +29,7 @@
     </div>
 
     <!-- TRIPS TABLE -->
+    <a asp-page="/TotalTrip" class="text-black text-decoration-none">
     <div class="card shadow-sm p-4 mb-4">
         <h4 class="mb-3">Trips</h4>
 
@@ -39,7 +40,7 @@
                     <th>Start Date</th>
                     <th>End Date</th>
                     <th>Budget</th>
-                    <th>Total Spent</th>
+                    
                 </tr>
             </thead>
 
@@ -57,8 +58,10 @@
             </tbody>
         </table>
     </div>
+    </a>
 
     <!-- EXPENSES TABLE -->
+    <a asp-page="/TotalExpense" class="text-black text-decoration-none">
     <div class="card shadow-sm p-4 mb-4">
         <h4 class="mb-3">Expenses</h4>
 
@@ -93,8 +96,10 @@
             </tbody>
         </table>
     </div>
+    </a>
 
     <!-- FLIGHTS TABLE -->
+    <a asp-page="/TotalFlight" class="text-black text-decoration-none">
     <div class="card shadow-sm p-4 mb-4">
         <h4 class="mb-3">Flights</h4>
 
@@ -129,11 +134,12 @@
             </tbody>
         </table>
     </div>
+    </a>
 
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
+<a asp-page="/TotalExpense" class="text-black text-decoration-none">
 <script>
     new Chart(document.getElementById('expensesChart'), {
     type: 'pie',
@@ -155,3 +161,4 @@
     }
     });
 </script>
+</a>

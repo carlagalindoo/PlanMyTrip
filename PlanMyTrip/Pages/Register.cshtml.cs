@@ -7,7 +7,7 @@ namespace PlanMyTrip.Pages
 {
     public class RegisterModel : PageModel
     {
-  
+
         [BindProperty][Required] public string Name { get; set; } = string.Empty;
         [BindProperty][Required][EmailAddress] public string Email { get; set; } = string.Empty;
         [BindProperty][Required][DataType(DataType.Password)] public string Password { get; set; } = string.Empty;
