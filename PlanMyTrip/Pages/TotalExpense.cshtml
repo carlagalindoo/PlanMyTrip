@@ -69,8 +69,6 @@
     else
     {
         <div class="row g-4">
-
-            <!-- EXPENSES PER TRIP -->
             <div class="col-lg-8">
                 @foreach (var trip in Model.Trips)
                 {
@@ -85,6 +83,7 @@
                                         <th>Category</th>
                                         <th>Date</th>
                                         <th class="text-end">Amount</th>
+                                        <th></th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -99,6 +98,20 @@
                                             </td>
                                             <td class="text-muted">@expense.Date.ToString("dd MMM yyyy")</td>
                                             <td class="text-end fw-semibold">€@expense.Amount.ToString("0.00")</td>
+                                            <td class="text-end">
+                                                <!-- Edit button -->
+                                                <button class="btn btn-sm btn-outline-primary me-1"
+                                                        onclick="openEditModal(@expense.Id, '@expense.Description', @expense.Amount, '@expense.Date.ToString("yyyy-MM-dd")', '@expense.Category', @expense.TripId)">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                                <!-- Delete button -->
+                                                <form method="post" asp-page-handler="Delete" asp-route-id="@expense.Id" class="d-inline"
+                                                      onsubmit="return confirm('Delete this expense?')">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
                                         </tr>
                                     }
                                 </tbody>
@@ -108,6 +121,7 @@
                                         <td class="text-end fw-bold text-danger">
                                             €@Model.ExpensesByTrip[trip.Id].Sum(e => e.Amount).ToString("0.00")
                                         </td>
+                                        <td></td>
                                     </tr>
                                 </tfoot>
                             </table>
@@ -147,8 +161,58 @@
                     </div>
                 </div>
             </div>
-
         </div>
     }
-
 </div>
+
+<!-- EDIT MODAL -->
+<div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Expense</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" asp-page-handler="Edit">
+                <div class="modal-body">
+                    <input type="hidden" asp-for="EditId" />
+                    <input type="hidden" asp-for="EditTripId" />
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <input asp-for="EditDescription" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Amount</label>
+                        <input asp-for="EditAmount" type="number" step="0.01" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Date</label>
+                        <input asp-for="EditDate" type="date" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <select asp-for="EditCategory" class="form-select"
+                                asp-items="Html.GetEnumSelectList<PlanMyTrip.Domain.Models.Category>()">
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openEditModal(id, description, amount, date, category, tripId) {
+        document.getElementById('EditId').value = id;
+        document.getElementById('EditDescription').value = description;
+        document.getElementById('EditAmount').value = amount;
+        document.getElementById('EditDate').value = date;
+        document.getElementById('EditCategory').value = category;
+        document.getElementById('EditTripId').value = tripId;
+        new bootstrap.Modal(document.getElementById('editModal')).show();
+    }
+</script>
