@@ -18,12 +18,12 @@ namespace PlanMyTrip.DAL.Repositories
             
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
-            using var command = new SqlCommand("SELECT Id, Name, Email, Role, password_hash FROM [User] WHERE Email = @email", connection);
+            using var command = new SqlCommand("SELECT id, name, email, role, password_hash FROM [User] WHERE email = @email", connection);
             command.Parameters.AddWithValue("@email", email); //Fill the email parameter with the email value
             using var reader = command.ExecuteReader();// Execute the command and get a reader to read the results
             if (reader.Read())
             {
-                var name = reader["Name"].ToString();
+                var name = reader["name"].ToString();
                 var password_hash = reader["password_hash"].ToString();
                 return new User(name, email, password_hash);
             }
@@ -36,7 +36,7 @@ namespace PlanMyTrip.DAL.Repositories
         {
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
-            using var command = new SqlCommand("INSERT INTO [User] (Name, Email, password_hash, Role) VALUES (@name, @email, @password_hash, @role)", connection);
+            using var command = new SqlCommand("INSERT INTO [User] (name, email, password_hash, role) VALUES (@name, @email, @password_hash, @role)", connection);
             command.Parameters.AddWithValue("@name", user.Name);
             command.Parameters.AddWithValue("@email", user.Email);
             command.Parameters.AddWithValue("@password_hash", user.PasswordHash);
