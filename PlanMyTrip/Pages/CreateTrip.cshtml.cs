@@ -26,7 +26,16 @@ namespace PlanMyTrip.Pages
             _tripRepository = tripRepository;
         }
 
-        public void OnGet() { }
+        public IActionResult OnGet()
+        {
+            int? userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+                return RedirectToPage("/LogIn");
+
+            StartDate = DateTime.Today;
+            EndDate = DateTime.Today;
+            return Page();
+        }
 
         public IActionResult OnPost()
         {

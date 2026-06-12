@@ -6,12 +6,19 @@
 
 <div class="container mt-4">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Flight Summary</h2>
-        <a asp-page="/Index" class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
-        </a>
-    </div>
+    
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Flight Summary</h2>
+            <div class="d-flex gap-2">
+                <a asp-page="/CreateFlight" class="btn btn-primary">
+                    <i class="bi bi-plus-lg me-1"></i>Add Flight
+                </a>
+                <a asp-page="/Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    
 
     <!-- SUMMARY CARDS -->
     <div class="row g-3 mb-4">

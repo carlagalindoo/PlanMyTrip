@@ -26,13 +26,13 @@ namespace PlanMyTrip.DAL.Repositories
             using var reader = command.ExecuteReader();
             while (reader.Read())
             {
-                var id = (int)reader["Id"];
+                var id = (int)reader["id"];
                 var description = reader["description"].ToString();
                 var amount = (decimal)reader["amount"];
                 var date = DateOnly.FromDateTime((DateTime)reader["date"]);
-                var category = (Category)reader["category"]; 
+                var category = (Category)int.Parse(reader["category"].ToString());
 
-                
+
                 var expense = new Expense(id, amount, date, category, description);
                 expense.TripId = (int)reader["trip_id"];// Set the TripId property of the Expense object
                 expenses.Add(expense);
