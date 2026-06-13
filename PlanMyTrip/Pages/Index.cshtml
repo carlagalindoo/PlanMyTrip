@@ -135,6 +135,42 @@
         </table>
     </div>
     </a>
+    <!-- DESTINATIONS TABLE -->
+    <a asp-page="/TotalDestination" class="text-black text-decoration-none">
+        <div class="card shadow-sm p-4 mb-4">
+            <h4 class="mb-3">Destinations</h4>
+
+            <table class="table table-striped">
+                <thead class="table-light">
+                    <tr>
+                        <th>Trip</th>
+                        <th>Destination</th>
+                        <th>Country</th>
+                        <th>Arrival</th>
+                        <th>Departure</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var trip in Model.Trips)
+                    {
+                        if (Model.DestinationsByTrip.ContainsKey(trip.Id))
+                        {
+                            foreach (var dest in Model.DestinationsByTrip[trip.Id])
+                            {
+                                <tr>
+                                    <td>@trip.Title</td>
+                                    <td>@dest.Name</td>
+                                    <td>@dest.Country</td>
+                                    <td>@dest.ArrivalDate.ToString("dd MMM yyyy")</td>
+                                    <td>@dest.DepartureDate.ToString("dd MMM yyyy")</td>
+                                </tr>
+                            }
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </a>
 
 </div>
 

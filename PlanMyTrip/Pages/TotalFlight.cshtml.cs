@@ -16,6 +16,14 @@ namespace PlanMyTrip.Pages
         public decimal AvgFlightCost { get; set; }
         public int TotalFlightCount { get; set; }
 
+        [BindProperty] public int EditId { get; set; }
+        [BindProperty] public string EditFlightNumber { get; set; } = "";
+        [BindProperty] public string EditOrigin { get; set; } = "";
+        [BindProperty] public string EditDestination { get; set; } = "";
+        [BindProperty] public DateTime EditDate { get; set; }
+        [BindProperty] public decimal EditPrice { get; set; }
+        [BindProperty] public int EditTripId { get; set; }
+
         public TotalFlightModel(ITripRepository tripRepository, IFlightRepository flightRepository)
         {
             _tripRepository = tripRepository;
@@ -28,20 +36,42 @@ namespace PlanMyTrip.Pages
             if (userId == null)
                 return RedirectToPage("/LogIn");
 
-            Trips = _tripRepository.GetAllByUserId(userId.Value);
+            LoadData(userId.Value);
+            return Page();
+        }
 
+        public IActionResult OnPostDelete(int id)
+        {
+            int? userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+                return RedirectToPage("/LogIn");
+
+            _flightRepository.Delete(id);
+            return RedirectToPage();
+        }
+
+        public IActionResult OnPostEdit()
+        {
+            int? userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+                return RedirectToPage("/LogIn");
+
+            var flight = new Flight(EditId, EditFlightNumber, EditOrigin, EditDestination, EditDate, EditPrice);
+            flight.TripId = EditTripId;
+            _flightRepository.Update(flight);
+            return RedirectToPage();
+        }
+
+        private void LoadData(int userId)
+        {
+            Trips = _tripRepository.GetAllByUserId(userId);
             foreach (var trip in Trips)
-            {
                 FlightsByTrip[trip.Id] = _flightRepository.GetByTripId(trip.Id).ToList();
-            }
 
             var allFlights = FlightsByTrip.Values.SelectMany(f => f).ToList();
-
             TotalFlightCount = allFlights.Count;
             TotalFlightCost = allFlights.Sum(f => f.Price);
             AvgFlightCost = TotalFlightCount > 0 ? TotalFlightCost / TotalFlightCount : 0;
-
-            return Page();
         }
     }
 }

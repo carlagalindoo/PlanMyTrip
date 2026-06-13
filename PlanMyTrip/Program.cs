@@ -23,6 +23,8 @@ builder.Services.AddScoped<IUserRepository>(x => new UserRepository(connectionSt
 builder.Services.AddScoped<ITripRepository>(x => new TripRepository(connectionString!));
 builder.Services.AddScoped<IExpenseRepository>(x => new ExpenseRepository(connectionString!));
 builder.Services.AddScoped<IFlightRepository>(x => new FlightRepository(connectionString!));
+builder.Services.AddScoped<IDestinationRepository>(x => new Destinationrepository(connectionString!));
+builder.Services.AddScoped<IActivityRepository>(x => new ActivityRepository(connectionString!));
 
 
 // BLL
