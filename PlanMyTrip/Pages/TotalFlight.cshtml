@@ -6,8 +6,10 @@
 
 <div class="container mt-4">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="mb-4">
+
         <h2>Flight Summary</h2>
+        <p class="text-muted mb-4">Log your flights here, departure, destination, price, so everything is in one place instead of buried in your inbox.</p>
         <div class="d-flex gap-2">
             <a asp-page="/CreateFlight" class="btn btn-primary">
                 <i class="bi bi-plus-lg me-1"></i>Add Flight
@@ -106,12 +108,12 @@
                                     <td class="text-end">
                                         <button class="btn btn-sm btn-outline-primary me-1"
                                                 onclick="openEditModal(@flight.Id, '@flight.FlightNumber', '@flight.Origin', '@flight.Destination', '@flight.Date.ToString("yyyy-MM-dd")', @flight.Price, @flight.TripId)">
-                                            <i class="bi bi-pencil"></i>
+                                            <i class="bi bi-pencil"></i>Update
                                         </button>
                                         <form method="post" asp-page-handler="Delete" asp-route-id="@flight.Id" class="d-inline"
                                               onsubmit="return confirm('Delete this flight?')">
                                             <button type="submit" class="btn btn-sm btn-outline-danger">
-                                                <i class="bi bi-trash"></i>
+                                                <i class="bi bi-trash"></i>Delete
                                             </button>
                                         </form>
                                     </td>

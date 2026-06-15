@@ -46,8 +46,9 @@ namespace PlanMyTrip.DAL.Repositories
             using(SqlConnection connection = new SqlConnection(_connectionString))
             {
                 connection.Open();
-                using var command = new SqlCommand("INSERT INTO Expense (trip_id, description, amount, date, category) VALUES (@trip_id, @description, @amount, @date, @category)", connection);
+                using var command = new SqlCommand("INSERT INTO Expense (trip_id, description, amount, date, category) VALUES (@trip_id, @id, @description, @amount, @date, @category)", connection);
                 command.Parameters.AddWithValue("@trip_id", expense.TripId);
+               
                 command.Parameters.AddWithValue("@description", expense.Description);
                 command.Parameters.AddWithValue("@amount", expense.Amount);
                 command.Parameters.AddWithValue("@date", expense.Date.ToDateTime(TimeOnly.MinValue));
@@ -59,9 +60,10 @@ namespace PlanMyTrip.DAL.Repositories
         {
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
-            using var command = new SqlCommand("UPDATE Expense SET trip_id = @trip_id, description = @description, amount = @amount, date = @date, category = @category  WHERE Id = @Id", connection);
-            command.Parameters.AddWithValue("@Id", expense.Id);
+            using var command = new SqlCommand("UPDATE Expense SET trip_id = @trip_id, description = @description, amount = @amount, date = @date, category = @category WHERE id = @id", connection);
+
             command.Parameters.AddWithValue("@trip_id", expense.TripId);
+            command.Parameters.AddWithValue("@id", expense.Id);
             command.Parameters.AddWithValue("@description", expense.Description);
             command.Parameters.AddWithValue("@amount", expense.Amount);
             command.Parameters.AddWithValue("@date", expense.Date.ToDateTime(TimeOnly.MinValue));

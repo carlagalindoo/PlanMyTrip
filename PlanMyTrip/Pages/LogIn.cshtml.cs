@@ -18,7 +18,10 @@ namespace PlanMyTrip.Pages
         [BindProperty] public string Email { get; set; }
         [BindProperty] public string Password { get; set; }
 
-        public void OnGet() { }
+        public void OnGet()
+        {
+            
+        }
 
         public async Task<IActionResult> OnPostAsync()
         {

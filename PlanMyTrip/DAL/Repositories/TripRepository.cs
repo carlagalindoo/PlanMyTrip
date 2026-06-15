@@ -42,6 +42,7 @@ namespace PlanMyTrip.DAL.Repositories
             connection.Open();
             using var command = new SqlCommand("INSERT INTO Trip (user_id, title, start_date, end_date, budget) VALUES (@user_id, @title, @start_date, @end_date, @budget)", connection);
             command.Parameters.AddWithValue("@user_id", trip.UserId);
+            
             command.Parameters.AddWithValue("@title", trip.Title);
             command.Parameters.AddWithValue("@start_date", trip.StartDate);
             command.Parameters.AddWithValue("@end_date", trip.EndDate);
@@ -66,11 +67,11 @@ namespace PlanMyTrip.DAL.Repositories
             connection.Open();
             using var command = new SqlCommand("UPDATE Trip SET user_id = @user_id, title = @title, start_date = @start_date, end_date = @end_date, budget = @budget WHERE id = @id", connection);
             command.Parameters.AddWithValue("@user_id", trip.UserId);
+            command.Parameters.AddWithValue("@id", trip.Id);
             command.Parameters.AddWithValue("@title", trip.Title);
             command.Parameters.AddWithValue("@start_date", trip.StartDate);
             command.Parameters.AddWithValue("@end_date", trip.EndDate);
             command.Parameters.AddWithValue("@budget", trip.Budget);
-            command.Parameters.AddWithValue("@id", trip.Id);
             command.ExecuteNonQuery();
         }
 

@@ -6,16 +6,12 @@ namespace PlanMyTrip.Pages
 {
     public class LogOutModel : PageModel
     {
-        public IActionResult OnGet()
-        {
-            return RedirectToPage("/LogIn");
-        }
-
-        public async Task<IActionResult> OnPostAsync()
+        public async Task<IActionResult> OnGetAsync()
         {
             HttpContext.Session.Clear();
             await HttpContext.SignOutAsync("Cookies");
-            return RedirectToPage("/LogIn");
+
+            return RedirectToPage("/Login");
         }
     }
 }

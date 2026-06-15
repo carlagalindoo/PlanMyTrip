@@ -4,197 +4,233 @@
     ViewData["Title"] = "Dashboard";
 }
 
-<div class="container mt-4">
+<div class="container py-5">
 
-    <!-- HEADER -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Dashboard</h2>
-
-        <a class="btn btn-primary" asp-page="/CreateTrip">
-            + Create New Trip
-        </a>
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h3 class="mb-0">Dashboard</h3>
+        <a class="btn btn-dark px-4" asp-page="/CreateTrip">+ New Trip</a>
     </div>
 
-    <!-- EXPENSES PIE CHART -->
-    <div class="row justify-content-center mb-5">
-        <div class="col-md-5">
-            <div class="card shadow-sm p-4">
-                <h5 class="text-center mb-3">
-                    Expenses by Category
-                </h5>
-
-                <canvas id="expensesChart"></canvas>
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="rounded-circle bg-primary bg-opacity-10 p-3">
+                        <i class="bi bi-map text-primary fs-4"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted small">Trips</div>
+                        <div class="fs-3 fw-bold">@Model.Trips.Count</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="rounded-circle bg-danger bg-opacity-10 p-3">
+                        <i class="bi bi-currency-euro text-danger fs-4"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted small">Total spent</div>
+                        <div class="fs-3 fw-bold">€@Model.ExpensesByTrip.Values.SelectMany(e => e).Sum(e => e.Amount).ToString("0.00")</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="rounded-circle bg-success bg-opacity-10 p-3">
+                        <i class="bi bi-airplane text-success fs-4"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted small">Flights</div>
+                        <div class="fs-3 fw-bold">@Model.FlightsByTrip.Values.SelectMany(f => f).Count()</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="rounded-circle bg-warning bg-opacity-10 p-3">
+                        <i class="bi bi-geo-alt text-warning fs-4"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted small">Destinations</div>
+                        <div class="fs-3 fw-bold">@Model.DestinationsByTrip.Values.SelectMany(d => d).Count()</div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- TRIPS TABLE -->
-    <a asp-page="/TotalTrip" class="text-black text-decoration-none">
-    <div class="card shadow-sm p-4 mb-4">
-        <h4 class="mb-3">Trips</h4>
+    <!-- Chart + Trips -->
+    <div class="row g-3 mb-3">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="fw-semibold mb-4">Expenses by category</h5>
+                    <canvas id="expensesChart" style="max-height: 280px;"></canvas>
+                    <div class="mt-4">
+                        <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                            <span class="d-flex align-items-center gap-2"><span style="width:12px;height:12px;border-radius:50%;background:#f59e0b;display:inline-block;"></span>Food</span>
+                            <span class="fw-medium">€@Model.FoodTotal.ToString("0.00")</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                            <span class="d-flex align-items-center gap-2"><span style="width:12px;height:12px;border-radius:50%;background:#ef4444;display:inline-block;"></span>Accommodation</span>
+                            <span class="fw-medium">€@Model.AccommodationTotal.ToString("0.00")</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                            <span class="d-flex align-items-center gap-2"><span style="width:12px;height:12px;border-radius:50%;background:#f97316;display:inline-block;"></span>Transportation</span>
+                            <span class="fw-medium">€@Model.TransportationTotal.ToString("0.00")</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center py-2">
+                            <span class="d-flex align-items-center gap-2"><span style="width:12px;height:12px;border-radius:50%;background:#8b5cf6;display:inline-block;"></span>Other</span>
+                            <span class="fw-medium">€@Model.OtherTotal.ToString("0.00")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-        <table class="table table-hover align-middle">
-            <thead class="table-light">
-                <tr>
-                    <th>Title</th>
-                    <th>Start Date</th>
-                    <th>End Date</th>
-                    <th>Budget</th>
-                    
-                </tr>
-            </thead>
-
-            <tbody>
-                @foreach (var trip in Model.Trips)
-                {
-                    <tr>
-                        <td>@trip.Title</td>
-                        <td>@trip.StartDate</td>
-                        <td>@trip.EndDate</td>
-                        <td>€@trip.Budget</td>
-                        <td>€@trip.GetTotalSpent()</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-    </a>
-
-    <!-- EXPENSES TABLE -->
-    <a asp-page="/TotalExpense" class="text-black text-decoration-none">
-    <div class="card shadow-sm p-4 mb-4">
-        <h4 class="mb-3">Expenses</h4>
-
-        <table class="table table-striped">
-            <thead class="table-light">
-                <tr>
-                    <th>Trip</th>
-                    <th>Description</th>
-                    <th>Category</th>
-                    <th>Date</th>
-                    <th>Amount</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                @foreach (var trip in Model.Trips)
-                {
-                    if (Model.ExpensesByTrip.ContainsKey(trip.Id))
-                    {
-                        foreach (var exp in Model.ExpensesByTrip[trip.Id])
-                        {
-                            <tr>
-                                <td>@trip.Title</td>
-                                <td>@exp.Description</td>
-                                <td>@exp.Category</td>
-                                <td>@exp.Date</td>
-                                <td>€@exp.Amount</td>
-                            </tr>
-                        }
-                    }
-                }
-            </tbody>
-        </table>
-    </div>
-    </a>
-
-    <!-- FLIGHTS TABLE -->
-    <a asp-page="/TotalFlight" class="text-black text-decoration-none">
-    <div class="card shadow-sm p-4 mb-4">
-        <h4 class="mb-3">Flights</h4>
-
-        <table class="table table-striped">
-            <thead class="table-light">
-                <tr>
-                    <th>Trip</th>
-                    <th>Origin</th>
-                    <th>Destination</th>
-                    <th>Date</th>
-                    <th>Price</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                @foreach (var trip in Model.Trips)
-                {
-                    if (Model.FlightsByTrip.ContainsKey(trip.Id))
-                    {
-                        foreach (var flight in Model.FlightsByTrip[trip.Id])
-                        {
-                            <tr>
-                                <td>@trip.Title</td>
-                                <td>@flight.Origin</td>
-                                <td>@flight.Destination</td>
-                                <td>@flight.Date</td>
-                                <td>€@flight.Price</td>
-                            </tr>
-                        }
-                    }
-                }
-            </tbody>
-        </table>
-    </div>
-    </a>
-    <!-- DESTINATIONS TABLE -->
-    <a asp-page="/TotalDestination" class="text-black text-decoration-none">
-        <div class="card shadow-sm p-4 mb-4">
-            <h4 class="mb-3">Destinations</h4>
-
-            <table class="table table-striped">
-                <thead class="table-light">
-                    <tr>
-                        <th>Trip</th>
-                        <th>Destination</th>
-                        <th>Country</th>
-                        <th>Arrival</th>
-                        <th>Departure</th>
-                    </tr>
-                </thead>
-                <tbody>
+        <div class="col-md-8">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-semibold mb-0">Trips</h5>
+                        <a asp-page="/TotalTrip" class="text-muted text-decoration-none">View all</a>
+                    </div>
                     @foreach (var trip in Model.Trips)
                     {
-                        if (Model.DestinationsByTrip.ContainsKey(trip.Id))
+                        <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+                            <div>
+                                <p class="mb-0 fw-medium fs-6">@trip.Title</p>
+                                <p class="mb-0 text-muted">@trip.StartDate.ToString("dd MMM yyyy") – @trip.EndDate.ToString("dd MMM yyyy")</p>
+                            </div>
+                            <span class="fw-medium">€@trip.Budget</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Expenses + Flights -->
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-semibold mb-0">Recent Expenses</h5>
+                        <a asp-page="/TotalExpense" class="text-muted text-decoration-none">View all</a>
+                    </div>
+                    @foreach (var trip in Model.Trips)
+                    {
+                        if (Model.ExpensesByTrip.ContainsKey(trip.Id))
                         {
-                            foreach (var dest in Model.DestinationsByTrip[trip.Id])
+                            foreach (var exp in Model.ExpensesByTrip[trip.Id].Take(4))
                             {
-                                <tr>
-                                    <td>@trip.Title</td>
-                                    <td>@dest.Name</td>
-                                    <td>@dest.Country</td>
-                                    <td>@dest.ArrivalDate.ToString("dd MMM yyyy")</td>
-                                    <td>@dest.DepartureDate.ToString("dd MMM yyyy")</td>
-                                </tr>
+                                <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+                                    <div>
+                                        <p class="mb-0 fw-medium fs-6">@exp.Description</p>
+                                        <p class="mb-0 text-muted">@exp.Category · @trip.Title</p>
+                                    </div>
+                                    <span class="fw-medium">€@exp.Amount</span>
+                                </div>
                             }
                         }
                     }
-                </tbody>
-            </table>
+                </div>
+            </div>
         </div>
-    </a>
+
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-semibold mb-0">Flights</h5>
+                        <a asp-page="/TotalFlight" class="text-muted text-decoration-none">View all</a>
+                    </div>
+                    @foreach (var trip in Model.Trips)
+                    {
+                        if (Model.FlightsByTrip.ContainsKey(trip.Id))
+                        {
+                            foreach (var flight in Model.FlightsByTrip[trip.Id].Take(4))
+                            {
+                                <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+                                    <div>
+                                        <p class="mb-0 fw-medium fs-6">@flight.Origin – @flight.Destination</p>
+                                        <p class="mb-0 text-muted">@flight.Date.ToString("dd MMM yyyy") · @trip.Title</p>
+                                    </div>
+                                    <span class="fw-medium">€@flight.Price</span>
+                                </div>
+                            }
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Destinations -->
+    <div class="row g-3">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-semibold mb-0">Destinations</h5>
+                        <a asp-page="/TotalDestination" class="text-muted text-decoration-none">View all</a>
+                    </div>
+                    <div class="row g-3">
+                        @foreach (var trip in Model.Trips)
+                        {
+                            if (Model.DestinationsByTrip.ContainsKey(trip.Id))
+                            {
+                                foreach (var dest in Model.DestinationsByTrip[trip.Id])
+                                {
+                                    <div class="col-6 col-md-3">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <p class="fw-semibold fs-6 mb-1">@dest.Name</p>
+                                                <p class="text-muted mb-0">@dest.Country</p>
+                                                <p class="text-muted mb-0">@dest.ArrivalDate.ToString("dd MMM") – @dest.DepartureDate.ToString("dd MMM yyyy")</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<a asp-page="/TotalExpense" class="text-black text-decoration-none">
 <script>
     new Chart(document.getElementById('expensesChart'), {
-    type: 'pie',
+    type: 'doughnut',
     data: {
-    labels: [
-    'Food',
-    'Accommodation',
-    'Transportation',
-    'Other'
-    ],
+    labels: ['Food', 'Accommodation', 'Transportation', 'Other'],
     datasets: [{
     data: [
     @Model.FoodTotal,
     @Model.AccommodationTotal,
     @Model.TransportationTotal,
     @Model.OtherTotal
-    ]
+    ],
+    backgroundColor: ['#f59e0b', '#ef4444', '#f97316', '#8b5cf6'],
+    borderWidth: 0
     }]
+    },
+    options: {
+    cutout: '70%',
+    plugins: { legend: { display: false } }
     }
     });
 </script>
-</a>

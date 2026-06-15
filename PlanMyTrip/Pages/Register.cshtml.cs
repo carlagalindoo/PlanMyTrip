@@ -20,6 +20,7 @@ namespace PlanMyTrip.Pages
         }
         public void OnGet()
         {
+            
         }
         public IActionResult OnPost()
         {
