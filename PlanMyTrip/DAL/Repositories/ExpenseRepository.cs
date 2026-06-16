@@ -60,9 +60,9 @@ namespace PlanMyTrip.DAL.Repositories
         {
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
-            using var command = new SqlCommand("UPDATE Expense SET trip_id = @trip_id, description = @description, amount = @amount, date = @date, category = @category WHERE id = @id", connection);
+            using var command = new SqlCommand("UPDATE Expense SET description = @description, amount = @amount, date = @date, category = @category WHERE id = @id", connection);
 
-            command.Parameters.AddWithValue("@trip_id", expense.TripId);
+            //command.Parameters.AddWithValue("@trip_id", expense.TripId);
             command.Parameters.AddWithValue("@id", expense.Id);
             command.Parameters.AddWithValue("@description", expense.Description);
             command.Parameters.AddWithValue("@amount", expense.Amount);

@@ -49,7 +49,7 @@ namespace PlanMyTrip.Pages
             return RedirectToPage();
         }
 
-        public IActionResult OnPostEdit()
+        public IActionResult OnPostEditExpense()
         {
             int? userId = HttpContext.Session.GetInt32("UserId");
             if (userId == null)
