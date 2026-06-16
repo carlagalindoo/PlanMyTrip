@@ -1,4 +1,4 @@
-@page
+﻿@page
 @model PlanMyTrip.Pages.TotalFlightModel
 @{
     ViewData["Title"] = "Flight Summary";
@@ -6,24 +6,10 @@
 
 <div class="container mt-4">
 
-    @if (TempData["ErrorMessage"] != null)
-    {
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            @TempData["ErrorMessage"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    }
+    <div class="mb-4">
 
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            @TempData["SuccessMessage"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    }
-
-    <div class="d-flex justify-content-between align-items-center mb-4">
         <h2>Flight Summary</h2>
+        <p class="text-muted mb-4">Log your flights here, departure, destination, price, so everything is in one place instead of buried in your inbox.</p>
         <div class="d-flex gap-2">
             <a asp-page="/CreateFlight" class="btn btn-primary">
                 <i class="bi bi-plus-lg me-1"></i>Add Flight
@@ -121,13 +107,13 @@
                                     <td class="text-end fw-semibold">€@flight.Price.ToString("0.00")</td>
                                     <td class="text-end">
                                         <button class="btn btn-sm btn-outline-primary me-1"
-                                                onclick="openEditModal(@flight.Id, '@flight.FlightNumber', '@flight.Origin', '@flight.Destination', '@flight.Date.ToString("yyyy-MM-dd")', @flight.Price, @trip.Id)">
-                                            <i class="bi bi-pencil"></i>
+                                                onclick="openEditModal(@flight.Id, '@flight.FlightNumber', '@flight.Origin', '@flight.Destination', '@flight.Date.ToString("yyyy-MM-dd")', @flight.Price, @flight.TripId)">
+                                            <i class="bi bi-pencil"></i>Update
                                         </button>
                                         <form method="post" asp-page-handler="Delete" asp-route-id="@flight.Id" class="d-inline"
                                               onsubmit="return confirm('Delete this flight?')">
                                             <button type="submit" class="btn btn-sm btn-outline-danger">
-                                                <i class="bi bi-trash"></i>
+                                                <i class="bi bi-trash"></i>Delete
                                             </button>
                                         </form>
                                     </td>
@@ -150,7 +136,7 @@
     }
 </div>
 
-<!-- EDIT MODAL FLIGHT -->
+<!-- EDIT MODAL -->
 <div class="modal fade" id="editModal" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -160,36 +146,27 @@
             </div>
             <form method="post" asp-page-handler="Edit">
                 <div class="modal-body">
-                    <input type="hidden" asp-for="EditId"  />
-
-                    <div class="mb-3">
-                        <label class="form-label">Trip</label>
-                        <select asp-for="EditTripId" class="form-select" id="EditTripId">
-                            @foreach (var trip in Model.Trips)
-                            {
-                                <option value="@trip.Id">@trip.Title</option>
-                            }
-                        </select>
-                    </div>
+                    <input type="hidden" asp-for="EditId" />
+                    <input type="hidden" asp-for="EditTripId" />
                     <div class="mb-3">
                         <label class="form-label">Flight Number</label>
-                        <input asp-for="EditFlightNumber" id="EditFlightNumber" class="form-control" readonly />
+                        <input asp-for="EditFlightNumber" class="form-control" />
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Origin</label>
-                        <input asp-for="EditOrigin" id="EditOrigin" class="form-control" />
+                        <input asp-for="EditOrigin" class="form-control" />
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Destination</label>
-                        <input asp-for="EditDestination" id="EditDestination" class="form-control" />
+                        <input asp-for="EditDestination" class="form-control" />
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Date</label>
-                        <input asp-for="EditDate" id="EditDate" type="date" class="form-control" />
+                        <input asp-for="EditDate" type="date" class="form-control" />
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Price (€)</label>
-                        <input asp-for="EditPrice" id="EditPrice" type="number" step="0.01" min="0" class="form-control" />
+                        <input asp-for="EditPrice" type="number" step="0.01" class="form-control" />
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -204,12 +181,12 @@
 <script>
     function openEditModal(id, flightNumber, origin, destination, date, price, tripId) {
         document.getElementById('EditId').value = id;
-        document.getElementById('EditTripId').value = tripId;
         document.getElementById('EditFlightNumber').value = flightNumber;
         document.getElementById('EditOrigin').value = origin;
         document.getElementById('EditDestination').value = destination;
         document.getElementById('EditDate').value = date;
         document.getElementById('EditPrice').value = price;
+        document.getElementById('EditTripId').value = tripId;
         new bootstrap.Modal(document.getElementById('editModal')).show();
     }
 </script>
