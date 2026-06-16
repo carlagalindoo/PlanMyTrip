@@ -17,12 +17,12 @@ namespace PlanMyTrip.Pages
         public int TotalFlightCount { get; set; }
 
         [BindProperty] public int EditId { get; set; }
-        [BindProperty] public int EditTripId { get; set; }
         [BindProperty] public string EditFlightNumber { get; set; } = "";
         [BindProperty] public string EditOrigin { get; set; } = "";
         [BindProperty] public string EditDestination { get; set; } = "";
         [BindProperty] public DateTime EditDate { get; set; }
         [BindProperty] public decimal EditPrice { get; set; }
+        [BindProperty] public int EditTripId { get; set; }
 
         public TotalFlightModel(ITripRepository tripRepository, IFlightRepository flightRepository)
         {
@@ -56,11 +56,12 @@ namespace PlanMyTrip.Pages
             if (userId == null)
                 return RedirectToPage("/LogIn");
 
-            var flight = new Flight(EditId, EditTripId, EditFlightNumber, EditOrigin, EditDestination, EditDate, EditPrice);
+            var flight = new Flight(EditId, EditFlightNumber, EditOrigin, EditDestination, EditDate, EditPrice);
+            flight.TripId = EditTripId;
             _flightRepository.Update(flight);
-            TempData["SuccessMessage"] = "Flight updated successfully.";
             return RedirectToPage();
         }
+
         private void LoadData(int userId)
         {
             Trips = _tripRepository.GetAllByUserId(userId);
