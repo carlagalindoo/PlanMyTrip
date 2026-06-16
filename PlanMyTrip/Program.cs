@@ -58,8 +58,8 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-
-app.UseDeveloperExceptionPage();
+// ❌ NO DeveloperExceptionPage en producción
+// app.UseDeveloperExceptionPage();
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
