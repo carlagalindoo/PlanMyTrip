@@ -42,26 +42,8 @@ namespace PlanMyTrip.Pages
             if (userId == null)
                 return RedirectToPage("/LogIn");
 
-            // Validate the trip exists
-            var trip = _tripRepository.GetById(TripId);
-            if (trip == null)
-            {
-                ModelState.AddModelError("", "The selected trip does not exist.");
-                Trips = _tripRepository.GetAllByUserId(userId.Value);
-                Date = DateTime.Today;
-                return Page();
-            }
-
-            // Validate the trip belongs to the current user
-            if (trip.UserId != userId)
-            {
-                ModelState.AddModelError("", "You cannot add flights to trips that don't belong to you.");
-                Trips = _tripRepository.GetAllByUserId(userId.Value);
-                Date = DateTime.Today;
-                return Page();
-            }
-
-            var flight = new Flight(0, TripId, FlightNumber, Origin, Destination, Date, Price);
+            var flight = new Flight(0, FlightNumber, Origin, Destination, Date, Price);
+            flight.TripId = TripId;
             _flightRepository.Add(flight);
 
             return RedirectToPage("/TotalFlight");

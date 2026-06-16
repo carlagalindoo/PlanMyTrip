@@ -1,4 +1,4 @@
-using Microsoft.Data.SqlClient;
+﻿using Microsoft.Data.SqlClient;
 using PlanMyTrip.Domain.Interfaces;
 using PlanMyTrip.Domain.Models;
 
@@ -58,27 +58,19 @@ namespace PlanMyTrip.DAL.Repositories
                 var destination = (string)reader["destination"];
                 var date = (DateTime)reader["date"];
                 var price = (decimal)reader["price"];
-                var trip_Id = (int)reader["trip_id"];
-
-                // AÑADE ESTO
-                Console.WriteLine($"READ FROM DB: id={id}, trip_id={trip_Id}");
-
-                var flight = new Flight(id, trip_Id, flightNumber, origin, destination, date, price);
-
-                // AÑADE ESTO
-                Console.WriteLine($"AFTER CONSTRUCTOR: flight.Id={flight.Id}, flight.TripId={flight.TripId}");
-
+                var flight = new Flight(id,flightNumber, origin, destination, date, price);
+                flight.TripId = (int)reader["Trip_Id"];
                 list.Add(flight);
             }
-            return list;
+                return list;
         }
 
         public void Update(Flight flight)
         {
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
-            using var command = new SqlCommand("UPDATE Flight SET flight_number = @flight_number, origin = @origin, destination = @destination, date = @date, price = @price WHERE id = @id", connection);
-            //command.Parameters.AddWithValue("@trip_id", flight.TripId);
+            using var command = new SqlCommand("UPDATE Flight SET trip_id = @trip_id, flight_number = @flight_number, origin = @origin, destination = @destination, date = @date, price = @price WHERE id = @id", connection);
+            command.Parameters.AddWithValue("@trip_id", flight.TripId);
             command.Parameters.AddWithValue("@id", flight.Id);
             command.Parameters.AddWithValue("@flight_number", flight.FlightNumber);
             command.Parameters.AddWithValue("@origin", flight.Origin);
