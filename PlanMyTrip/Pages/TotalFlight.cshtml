@@ -6,19 +6,27 @@
 
 <div class="container mt-4">
 
-    <div class="mb-4">
+    <div class="mb-5">
 
-        <h2>Flight Summary</h2>
-        <p class="text-muted mb-4">Log your flights here, departure, destination, price, so everything is in one place instead of buried in your inbox.</p>
+        <h2 class="fw-bold mb-2">Flights</h2>
+
+        <p class="text-muted mb-4 fs-5">
+            Keep all your flight details in one place, including departure and arrival locations, dates, and costs, for a smoother travel planning experience.
+        </p>
+
         <div class="d-flex gap-2">
             <a asp-page="/CreateFlight" class="btn btn-primary">
                 <i class="bi bi-plus-lg me-1"></i>Add Flight
             </a>
+
             <a asp-page="/Index" class="btn btn-outline-secondary">
                 <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
             </a>
         </div>
+
     </div>
+
+</div>
 
     <!-- SUMMARY CARDS -->
     <div class="row g-3 mb-4">

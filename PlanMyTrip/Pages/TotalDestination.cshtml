@@ -5,22 +5,26 @@
 }
 
 <div class="container mt-4">
+    <div class="mb-5">
 
-    <div class="mb-4">
-        <div>
-            <h2>Destinations</h2>
-            <p class="text-muted mb-4">Organice your itinerary of yout trips, destination by destination. Activities, dates, the whole adventure.</p>
-        </div>
-        <div class="d-flex gap-2">
-            <a asp-page="/CreateDestination" class="btn btn-primary">
-                <i class="bi bi-plus-lg me-1"></i>Add Destination
-            </a>
-            <a asp-page="/Index" class="btn btn-outline-secondary">
-                <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
-            </a>
-        </div>
+    <h2 class="mb-3">Destinations</h2>
+
+        <p class="text-muted mb-4 fs-5">
+        Organise your trips destination by destination. Manage activities,
+        dates, and everything you need for your journey.
+    </p>
+
+    <div class="d-flex gap-2">
+        <a asp-page="/CreateDestination" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>Add Destination
+        </a>
+
+        <a asp-page="/Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+        </a>
     </div>
 
+</div>
     @if (!Model.DestinationsByTrip.Any(kv => kv.Value.Any()))
     {
         <div class="card shadow-sm text-center py-5">
@@ -96,12 +100,12 @@
                                                 <td class="text-end">
                                                     <button class="btn btn-sm btn-outline-primary me-1"
                                                             onclick="openEditAct(@act.Id, '@act.Name', '@act.Place', '@act.Notes', @act.Price, '@act.Date.ToString("yyyy-MM-dd")', '@act.Time.ToString("HH:mm")', @act.DestinationId)">
-                                                        <i class="bi bi-pencil"></i>
+                                                        <i class="bi bi-pencil"></i> Update
                                                     </button>
                                                     <form method="post" asp-page-handler="DeleteActivity" asp-route-id="@act.Id" class="d-inline"
                                                           onsubmit="return confirm('Delete this activity?')">
                                                         <button type="submit" class="btn btn-sm btn-outline-danger">
-                                                            <i class="bi bi-trash"></i>
+                                                            <i class="bi bi-trash"></i> Delete
                                                         </button>
                                                     </form>
                                                 </td>

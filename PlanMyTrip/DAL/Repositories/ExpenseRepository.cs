@@ -46,9 +46,8 @@ namespace PlanMyTrip.DAL.Repositories
             using(SqlConnection connection = new SqlConnection(_connectionString))
             {
                 connection.Open();
-                using var command = new SqlCommand("INSERT INTO Expense (trip_id, description, amount, date, category) VALUES (@trip_id, @id, @description, @amount, @date, @category)", connection);
+                using var command = new SqlCommand("INSERT INTO Expense (trip_id, description, amount, date, category) VALUES (@trip_id, @description, @amount, @date, @category)", connection);
                 command.Parameters.AddWithValue("@trip_id", expense.TripId);
-               
                 command.Parameters.AddWithValue("@description", expense.Description);
                 command.Parameters.AddWithValue("@amount", expense.Amount);
                 command.Parameters.AddWithValue("@date", expense.Date.ToDateTime(TimeOnly.MinValue));
