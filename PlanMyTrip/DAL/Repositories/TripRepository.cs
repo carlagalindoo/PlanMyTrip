@@ -65,8 +65,8 @@ namespace PlanMyTrip.DAL.Repositories
         {
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
-            using var command = new SqlCommand("UPDATE Trip SET user_id = @user_id, title = @title, start_date = @start_date, end_date = @end_date, budget = @budget WHERE id = @id", connection);
-            command.Parameters.AddWithValue("@user_id", trip.UserId);
+            using var command = new SqlCommand("UPDATE Trip SET  title = @title, start_date = @start_date, end_date = @end_date, budget = @budget WHERE id = @id", connection);
+            
             command.Parameters.AddWithValue("@id", trip.Id);
             command.Parameters.AddWithValue("@title", trip.Title);
             command.Parameters.AddWithValue("@start_date", trip.StartDate);

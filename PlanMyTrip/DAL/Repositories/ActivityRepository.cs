@@ -106,7 +106,6 @@ namespace PlanMyTrip.DAL.Repositories
             using var command = new SqlCommand(
                 @"UPDATE Activity
                 SET
-                    destination_id = @destination_id,
                     name = @name,
                     place = @place,
                     price = @price,
@@ -116,7 +115,7 @@ namespace PlanMyTrip.DAL.Repositories
                 WHERE id = @id",
                 connection);
             command.Parameters.AddWithValue("@id", activity.Id);
-            command.Parameters.AddWithValue("@destination_id", activity.DestinationId);
+            
             command.Parameters.AddWithValue("@name", activity.Name);
             command.Parameters.AddWithValue("@place", activity.Place);
             command.Parameters.AddWithValue("@price", activity.Price);
