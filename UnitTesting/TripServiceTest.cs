@@ -103,11 +103,11 @@ namespace PlanMyTrip.Tests
                 TripId = 2
             };
 
-            expenseRepo.Add(expense1);
-            expenseRepo.Add(expense2);
-            expenseRepo.Add(otherExpense);
+            trip.Items.Add(expense1);
+            trip.Items.Add(expense2);
             decimal total = service.GetTotalCost(1);
             Assert.AreEqual(200.00m, total);
+
         }
         [TestMethod]
         public void TestGetTotalCost_TripNotFound_ThrowsException()
@@ -123,6 +123,60 @@ namespace PlanMyTrip.Tests
                 service.GetTotalCost(999); //This doesnt exist
             });
 
+        }
+        [TestMethod]
+        public void TestGetTotalCost_NegativeTripId_ThrowsException()
+        {
+           
+            FakeTripRepository tripRepo = new FakeTripRepository();
+            FakeExpenseRepository expenseRepo = new FakeExpenseRepository();
+            TripService service = new TripService(tripRepo, expenseRepo);
+
+           
+            Assert.Throws<Exception>(() =>
+            {
+                service.GetTotalCost(-1);
+            });
+        }
+
+        [TestMethod]
+        public void TestGetTotalCost_TripIdZero_ThrowsException()
+        {
+            
+            FakeTripRepository tripRepo = new FakeTripRepository();
+            FakeExpenseRepository expenseRepo = new FakeExpenseRepository();
+            TripService service = new TripService(tripRepo, expenseRepo);
+
+           
+            Assert.Throws<Exception>(() =>
+            {
+                service.GetTotalCost(0);
+            });
+        }
+
+        [TestMethod]
+        public void TestGetTotalCost_SingleItem_ReturnsItsAmount()
+        {
+        
+            FakeTripRepository tripRepo = new FakeTripRepository();
+            FakeExpenseRepository expenseRepo = new FakeExpenseRepository();
+            TripService service = new TripService(tripRepo, expenseRepo);
+
+            Trip trip = new Trip(
+                1, 1, "Solo Trip",
+                DateOnly.FromDateTime(DateTime.Now),
+                DateOnly.FromDateTime(DateTime.Now.AddDays(3)),
+                300.00m
+            );
+
+            trip.Items.Add(new Expense(1, 75.00m, DateOnly.FromDateTime(DateTime.Now), Category.Food, "Lunch") { TripId = 1 });
+            tripRepo.Add(trip);
+
+          
+            decimal total = service.GetTotalCost(1);
+
+          
+            Assert.AreEqual(75.00m, total);
         }
     }
 }

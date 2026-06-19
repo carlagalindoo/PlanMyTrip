@@ -95,10 +95,12 @@ namespace PlanMyTrip.Tests
             Assert.AreEqual("John", result.Name);
         }
 
+        // Edge cases
+
         [TestMethod]
         public void TestLoginWrongPassword()
         {
-            // Arrange
+      
             FakeUserRepository repo = new FakeUserRepository();
             AuthService auth = new AuthService(repo);
 
@@ -108,13 +110,13 @@ namespace PlanMyTrip.Tests
                 "123456"
             );
 
-            // Act
+           
             User? result = auth.Login(
                 "john@test.com",
                 "wrongpassword"
             );
 
-            // Assert
+           
             Assert.IsNull(result);
         }
 
@@ -133,6 +135,66 @@ namespace PlanMyTrip.Tests
 
             // Assert
             Assert.IsNull(result);
+        }
+        [TestMethod]
+        public void TestLogin_EmailCaseSensitive_ReturnsNull()
+        {
+          
+            FakeUserRepository repo = new FakeUserRepository();
+            AuthService auth = new AuthService(repo);
+
+            auth.Register("John", "john@test.com", "123456");
+
+           
+            User? result = auth.Login("JOHN@TEST.COM", "123456");
+
+            
+            Assert.IsNull(result);
+        }
+
+        [TestMethod]
+        public void TestRegister_EmptyPassword_StillRegisters()
+        {
+         
+            FakeUserRepository repo = new FakeUserRepository();
+            AuthService auth = new AuthService(repo);
+
+            
+            auth.Register("John", "john@test.com", "");
+
+          
+            User? user = repo.GetByEmail("john@test.com");
+            Assert.IsNotNull(user);
+        }
+
+        [TestMethod]
+        public void TestLogin_EmptyPassword_MatchesIfRegisteredWithEmpty()
+        {
+          
+            FakeUserRepository repo = new FakeUserRepository();
+            AuthService auth = new AuthService(repo);
+
+            auth.Register("John", "john@test.com", "");
+
+            
+            User? result = auth.Login("john@test.com", "");
+
+         
+            Assert.IsNotNull(result);
+        }
+
+        [TestMethod]
+        public void TestRegister_InvalidEmailFormat_StillRegisters()
+        {
+           
+            FakeUserRepository repo = new FakeUserRepository();
+            AuthService auth = new AuthService(repo);
+
+           
+            auth.Register("John", "notanemail", "123456");
+
+            User? user = repo.GetByEmail("notanemail");
+            Assert.IsNotNull(user);
         }
     }
 }

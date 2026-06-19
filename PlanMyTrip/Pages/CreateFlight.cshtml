@@ -1,0 +1,61 @@
+﻿@page
+@model PlanMyTrip.Pages.CreateFlightModel
+@if (TempData["DateError"] != null)
+{
+    <div class="alert alert-danger">@TempData["DateError"]</div>
+    // This is for the date validation error message
+}
+@{
+    ViewData["Title"] = "Add Flight";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Add Flight</h2>
+        <a asp-page="/TotalFlight" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>Back
+        </a>
+    </div>
+
+    <div class="card shadow-sm p-4">
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Trip</label>
+                <select asp-for="TripId" class="form-select">
+                    <option value="">— Select a trip —</option>
+                    @foreach (var trip in Model.Trips)
+                    {
+                        <option value="@trip.Id">@trip.Title</option>
+                    }
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Flight Number</label>
+                <input asp-for="FlightNumber" class="form-control" placeholder="e.g. IB3456" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Origin</label>
+                <input asp-for="Origin" class="form-control" placeholder="e.g. Madrid" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Destination</label>
+                <input asp-for="Destination" class="form-control" placeholder="e.g. Amsterdam" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Date</label>
+                <input asp-for="Date" type="date" class="form-control" />
+                <span asp-validation-for="Date" class="text-danger small"></span>
+            </div>
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Price (€)</label>
+                <input asp-for="Price" type="number" step="0.01" min="0" class="form-control" />
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-plus-lg me-1"></i>Add Flight
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
