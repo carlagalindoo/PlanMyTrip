@@ -19,13 +19,13 @@ namespace PlanMyTrip.DAL.Repositories
         {
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
-            using var command = new SqlCommand("INSERT INTO Flight (Trip_id, Flight_number, Origin, Destination, Date, Price) VALUES (@trip_id, @FlightNumber, @Origin, @Destination, @Date, @Price)", connection);
+            using var command = new SqlCommand("INSERT INTO Flight (trip_id, flight_number, origin, destination, date, price) VALUES (@trip_id, @flight_number, @origin, @destination, @date, @price)", connection);
                 command.Parameters.AddWithValue("@trip_id", flight.TripId);
-                command.Parameters.AddWithValue("@Flight_number", flight.FlightNumber);
-                command.Parameters.AddWithValue("@Origin", flight.Origin);
-                command.Parameters.AddWithValue("@Destination", flight.Destination);
-                command.Parameters.AddWithValue("@Date", flight.Date);
-                command.Parameters.AddWithValue("@Price", flight.Price);
+                command.Parameters.AddWithValue("@flight_number", flight.FlightNumber);
+                command.Parameters.AddWithValue("@origin", flight.Origin);
+                command.Parameters.AddWithValue("@destination", flight.Destination);
+                command.Parameters.AddWithValue("@date", flight.Date);
+                command.Parameters.AddWithValue("@price", flight.Price);
                 command.ExecuteNonQuery();
 
             
@@ -36,8 +36,8 @@ namespace PlanMyTrip.DAL.Repositories
 
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
-            using var command = new SqlCommand("DELETE FROM Flight WHERE Id = @Id", connection);
-                command.Parameters.AddWithValue("@Id", id);
+            using var command = new SqlCommand("DELETE FROM Flight WHERE Id = @id", connection);
+                command.Parameters.AddWithValue("@id", id);
                 command.ExecuteNonQuery();
             
         }
@@ -47,17 +47,17 @@ namespace PlanMyTrip.DAL.Repositories
             var list = new List<Flight>();
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
-            using var command = new SqlCommand("SELECT Id, Trip_id, Flight_number, Origin, Destination, Date, Price FROM Flight WHERE Trip_id = @trip_id", connection);
+            using var command = new SqlCommand("SELECT id, trip_id, flight_number, origin, destination, date, price FROM Flight WHERE Trip_id = @trip_id", connection);
             command.Parameters.AddWithValue("@trip_id", tripId);
             using var reader = command.ExecuteReader();
             while (reader.Read())
             {
-                var id = (int)reader["Id"];
-                var flightNumber = (string)reader["Flight_number"];
-                var origin = (string)reader["Origin"];
-                var destination = (string)reader["Destination"];
-                var date = (DateTime)reader["Date"];
-                var price = (decimal)reader["Price"];
+                var id = (int)reader["id"];
+                var flightNumber = (string)reader["flight_number"];
+                var origin = (string)reader["origin"];
+                var destination = (string)reader["destination"];
+                var date = (DateTime)reader["date"];
+                var price = (decimal)reader["price"];
                 var flight = new Flight(id,flightNumber, origin, destination, date, price);
                 flight.TripId = (int)reader["Trip_Id"];
                 list.Add(flight);
@@ -69,13 +69,14 @@ namespace PlanMyTrip.DAL.Repositories
         {
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
-            using var command = new SqlCommand("UPDATE Flight SET Trip_id = @trip_id, Flight_number = @Flight_number, Origin = @Origin, Destination = @Destination, Date = @Date, Price = @Price WHERE Id = @Id", connection);
-            command.Parameters.AddWithValue("@trip_id", flight.TripId);
-            command.Parameters.AddWithValue("@Flight_number", flight.FlightNumber);
-            command.Parameters.AddWithValue("@Origin", flight.Origin);
-            command.Parameters.AddWithValue("@Destination", flight.Destination);
-            command.Parameters.AddWithValue("@Date", flight.Date);
-            command.Parameters.AddWithValue("@Price", flight.Price);
+            using var command = new SqlCommand("UPDATE Flight SET  flight_number = @flight_number, origin = @origin, destination = @destination, date = @date, price = @price WHERE id = @id", connection);
+            //command.Parameters.AddWithValue("@trip_id", flight.TripId);
+            command.Parameters.AddWithValue("@id", flight.Id);
+            command.Parameters.AddWithValue("@flight_number", flight.FlightNumber);
+            command.Parameters.AddWithValue("@origin", flight.Origin);
+            command.Parameters.AddWithValue("@destination", flight.Destination);
+            command.Parameters.AddWithValue("@date", flight.Date);
+            command.Parameters.AddWithValue("@price", flight.Price);
             command.ExecuteNonQuery();
         }
     }

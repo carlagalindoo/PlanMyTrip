@@ -28,14 +28,21 @@ namespace PlanMyTrip.Domain.Models
 
 
 
-		public User(string name, string email, string passwordHash)
+		public User(int id, string name, string email, string passwordHash)
 		{
+			Id = id;
 			Name = name;
 			Email = email;
 			Role = Role.User;//Every new user is a regular user by default, if I want to create an Admin, I will do it from my db
 			PasswordHash = passwordHash;
 		}
 
-
-	}
+        public User(string name, string email, string passwordHash)
+        {
+            Name = name;
+            Email = email;
+            Role = Role.User;
+            PasswordHash = passwordHash;
+        }
+    }
 }

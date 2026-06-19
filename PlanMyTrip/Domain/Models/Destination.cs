@@ -23,6 +23,8 @@ namespace PlanMyTrip.Domain.Models
 
         public destination(int id, int tripId, string name, string country, DateOnly arrival_Date    , DateOnly departure_Date)
         {
+            this.Id= id;    
+            this.TripId = tripId;
             this.Name = name;
             this.Country = country;
             this.ArrivalDate = arrival_Date;

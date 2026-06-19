@@ -20,7 +20,7 @@ namespace PlanMyTrip.BLL.Services
                 throw new ArgumentException("Email already registered");
             }
             var passwordHash = BCrypt.Net.BCrypt.HashPassword(password);// Hash the password
-            var user = new User(name, email, passwordHash);// Create a new user object
+            var user = new User( name, email, passwordHash);// Create a new user object
             _userRepository.Add(user);// Save the user to the database
         }
 

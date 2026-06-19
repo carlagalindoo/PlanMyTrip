@@ -21,11 +21,11 @@ namespace PlanMyTrip.DAL.Repositories
           using(SqlConnection connection = new SqlConnection(_connectionString))
           {
               connection.Open();
-              using var command = new SqlCommand("INSERT INTO Destination (Trip_id, Name, Country, Arrival_date, departure_date) VALUES (@trip_id, @Name, @Country, @Arrival_date, @departure_date)", connection);
+              using var command = new SqlCommand("INSERT INTO Destination (trip_id, name, country, arrival_date, departure_date) VALUES (@trip_id, @name, @country, @arrival_date, @departure_date)", connection);
               command.Parameters.AddWithValue("@trip_id", destination.TripId);
-              command.Parameters.AddWithValue("@Name", destination.Name);
-              command.Parameters.AddWithValue("@Country", destination.Country);
-              command.Parameters.AddWithValue("@Arrival_date", destination.ArrivalDate);
+              command.Parameters.AddWithValue("@name", destination.Name);
+              command.Parameters.AddWithValue("@country", destination.Country);
+              command.Parameters.AddWithValue("@arrival_date", destination.ArrivalDate);
               command.Parameters.AddWithValue("@departure_date", destination.DepartureDate);
               command.ExecuteNonQuery();
           }
@@ -45,7 +45,7 @@ namespace PlanMyTrip.DAL.Repositories
             var destinations = new List<destination>(); 
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
-            using var command = new SqlCommand("SELECT * FROM Destination WHERE Trip_id = @trip_id", connection);
+            using var command = new SqlCommand("SELECT * FROM Destination WHERE trip_id = @trip_id", connection);
             command.Parameters.AddWithValue("@trip_id", TripId);
 
             using var reader = command.ExecuteReader();
@@ -71,12 +71,13 @@ namespace PlanMyTrip.DAL.Repositories
         {
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
-            using var command = new SqlCommand("UPDATE Destination SET Trip_id = @trip_id, Name = @Name, Country = @Country, Arrival_date = @Arrival_date, departure_date = @departure_date WHERE Id = @id", connection);
+            using var command = new SqlCommand("UPDATE Destination SET  name = @name, country = @country, arrival_date = @arrival_date, departure_date = @departure_date WHERE id = @id", connection);
+
             
-            command.Parameters.AddWithValue("@trip_id", destination.TripId);
-            command.Parameters.AddWithValue("@Name", destination.Name);
-            command.Parameters.AddWithValue("@Country", destination.Country);
-            command.Parameters.AddWithValue("@Arrival_date", destination.ArrivalDate);
+            command.Parameters.AddWithValue("@id", destination.Id);
+            command.Parameters.AddWithValue("@name", destination.Name);
+            command.Parameters.AddWithValue("@country", destination.Country);
+            command.Parameters.AddWithValue("@arrival_date", destination.ArrivalDate);
             command.Parameters.AddWithValue("@departure_date", destination.DepartureDate);
             command.ExecuteNonQuery();  
         }

@@ -1,0 +1,200 @@
+﻿@page
+@model PlanMyTrip.Pages.TotalFlightModel
+@{
+    ViewData["Title"] = "Flight Summary";
+}
+
+<div class="container mt-4">
+
+    <div class="mb-5">
+
+        <h2 class="fw-bold mb-2">Flights</h2>
+
+        <p class="text-muted mb-4 fs-5">
+            Keep all your flight details in one place, including departure and arrival locations, dates, and costs, for a smoother travel planning experience.
+        </p>
+
+        <div class="d-flex gap-2">
+            <a asp-page="/CreateFlight" class="btn btn-primary">
+                <i class="bi bi-plus-lg me-1"></i>Add Flight
+            </a>
+
+            <a asp-page="/Index" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="rounded-circle bg-primary bg-opacity-10 p-3">
+                        <i class="bi bi-airplane-fill text-primary fs-4"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted small">Total Flights</div>
+                        <div class="fs-3 fw-bold">@Model.TotalFlightCount</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="rounded-circle bg-success bg-opacity-10 p-3">
+                        <i class="bi bi-currency-euro text-success fs-4"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted small">Total Cost</div>
+                        <div class="fs-3 fw-bold text-success">€@Model.TotalFlightCost.ToString("0.00")</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="rounded-circle bg-info bg-opacity-10 p-3">
+                        <i class="bi bi-graph-up text-info fs-4"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted small">Avg. per Flight</div>
+                        <div class="fs-3 fw-bold text-info">€@Model.AvgFlightCost.ToString("0.00")</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLIGHTS PER TRIP -->
+    @if (!Model.FlightsByTrip.Any(kv => kv.Value.Any()))
+    {
+        <div class="card shadow-sm text-center py-5">
+            <div class="card-body">
+                <i class="bi bi-airplane text-muted" style="font-size: 3rem;"></i>
+                <h5 class="mt-3 text-muted">No flights added yet</h5>
+            </div>
+        </div>
+    }
+    else
+    {
+        @foreach (var trip in Model.Trips)
+        {
+            if (Model.FlightsByTrip.ContainsKey(trip.Id) && Model.FlightsByTrip[trip.Id].Any())
+            {
+                <div class="card shadow-sm p-4 mb-4">
+                    <h5 class="mb-3">@trip.Title</h5>
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Flight Number</th>
+                                <th>Origin</th>
+                                <th>Destination</th>
+                                <th>Date</th>
+                                <th class="text-end">Price</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var flight in Model.FlightsByTrip[trip.Id])
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="badge bg-primary bg-opacity-10 text-primary fw-semibold px-3 py-2">
+                                            @flight.FlightNumber
+                                        </span>
+                                    </td>
+                                    <td>@flight.Origin</td>
+                                    <td>@flight.Destination</td>
+                                    <td class="text-muted">@flight.Date.ToString("dd MMM yyyy")</td>
+                                    <td class="text-end fw-semibold">€@flight.Price.ToString("0.00")</td>
+                                    <td class="text-end">
+                                        <button class="btn btn-sm btn-outline-primary me-1"
+                                                onclick="openEditModal(@flight.Id, '@flight.FlightNumber', '@flight.Origin', '@flight.Destination', '@flight.Date.ToString("yyyy-MM-dd")', @flight.Price, @flight.TripId)">
+                                            <i class="bi bi-pencil"></i>Update
+                                        </button>
+                                        <form method="post" asp-page-handler="Delete" asp-route-id="@flight.Id" class="d-inline"
+                                              onsubmit="return confirm('Delete this flight?')">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>Delete
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot class="table-light">
+                            <tr>
+                                <td colspan="4" class="fw-bold">Trip Total</td>
+                                <td class="text-end fw-bold text-success">
+                                    €@Model.FlightsByTrip[trip.Id].Sum(f => f.Price).ToString("0.00")
+                                </td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            }
+        }
+    }
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Flight</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" asp-page-handler="Edit">
+                <div class="modal-body">
+                    <input type="hidden" asp-for="EditId" />
+                    <input type="hidden" asp-for="EditTripId" />
+                    <div class="mb-3">
+                        <label class="form-label">Flight Number</label>
+                        <input asp-for="EditFlightNumber" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Origin</label>
+                        <input asp-for="EditOrigin" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Destination</label>
+                        <input asp-for="EditDestination" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Date</label>
+                        <input asp-for="EditDate" type="date" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Price (€)</label>
+                        <input asp-for="EditPrice" type="number" step="0.01" class="form-control" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openEditModal(id, flightNumber, origin, destination, date, price, tripId) {
+        document.getElementById('EditId').value = id;
+        document.getElementById('EditFlightNumber').value = flightNumber;
+        document.getElementById('EditOrigin').value = origin;
+        document.getElementById('EditDestination').value = destination;
+        document.getElementById('EditDate').value = date;
+        document.getElementById('EditPrice').value = price;
+        document.getElementById('EditTripId').value = tripId;
+        new bootstrap.Modal(document.getElementById('editModal')).show();
+    }
+</script>

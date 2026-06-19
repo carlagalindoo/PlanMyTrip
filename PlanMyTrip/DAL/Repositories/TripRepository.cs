@@ -19,13 +19,13 @@ namespace PlanMyTrip.DAL.Repositories
         {
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
-            using var command = new SqlCommand("SELECT id AS Id, user_id , Title, start_date, end_date, budget  FROM Trip WHERE id = @id", connection);
-            command.Parameters.AddWithValue("@id", id); //Fill the id parameter with the id value
+            using var command = new SqlCommand("SELECT id, user_id , title, start_date, end_date, budget  FROM Trip WHERE id = @id", connection);
+            command.Parameters.AddWithValue("@id", id); //Fill the id parameter with the id value 
             using var reader = command.ExecuteReader();// Execute the command and get a reader to read the results
             while (reader.Read()) //use while and not if because we want to read all the results, if we put if , it will only read the first result
             {
                 var userId = (int)reader["user_id"];
-                var title = reader["Title"].ToString();
+                var title = reader["title"].ToString();
                 var startDate = DateOnly.FromDateTime((DateTime)reader["start_date"]);
                 var endDate = DateOnly.FromDateTime((DateTime)reader["end_date"]);
                 var budget = (decimal)reader["budget"];
@@ -40,8 +40,9 @@ namespace PlanMyTrip.DAL.Repositories
         { 
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
-            using var command = new SqlCommand("INSERT INTO Trip (user_id, Title, start_date, end_date, budget) VALUES (@user_id, @title, @start_date, @end_date, @budget)", connection);
+            using var command = new SqlCommand("INSERT INTO Trip (user_id, title, start_date, end_date, budget) VALUES (@user_id, @title, @start_date, @end_date, @budget)", connection);
             command.Parameters.AddWithValue("@user_id", trip.UserId);
+            
             command.Parameters.AddWithValue("@title", trip.Title);
             command.Parameters.AddWithValue("@start_date", trip.StartDate);
             command.Parameters.AddWithValue("@end_date", trip.EndDate);
@@ -64,13 +65,13 @@ namespace PlanMyTrip.DAL.Repositories
         {
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
-            using var command = new SqlCommand("UPDATE Trip SET user_id = @user_id, Title = @title, start_date = @start_date, end_date = @end_date, budget = @budget WHERE id = @id", connection);
-            command.Parameters.AddWithValue("@user_id", trip.UserId);
+            using var command = new SqlCommand("UPDATE Trip SET  title = @title, start_date = @start_date, end_date = @end_date, budget = @budget WHERE id = @id", connection);
+            
+            command.Parameters.AddWithValue("@id", trip.Id);
             command.Parameters.AddWithValue("@title", trip.Title);
             command.Parameters.AddWithValue("@start_date", trip.StartDate);
             command.Parameters.AddWithValue("@end_date", trip.EndDate);
             command.Parameters.AddWithValue("@budget", trip.Budget);
-            command.Parameters.AddWithValue("@id", trip.Id);
             command.ExecuteNonQuery();
         }
 
@@ -80,13 +81,13 @@ namespace PlanMyTrip.DAL.Repositories
             var trips = new List<Trip>();
             using var connection = new SqlConnection(_connectionString);
             connection.Open();
-            using var command = new SqlCommand("SELECT id AS Id, user_id, Title, start_date, end_date, budget FROM Trip WHERE user_id = @user_id", connection);
+            using var command = new SqlCommand("SELECT id , user_id, title, start_date, end_date, budget FROM Trip WHERE user_id = @user_id", connection);
             command.Parameters.AddWithValue("@user_id", userId);
             using var reader = command.ExecuteReader();
             while (reader.Read()) //while because they are multiple trips
             {
-                var id = (int)reader["Id"];
-                var title = reader["Title"].ToString();
+                var id = (int)reader["id"];
+                var title = reader["title"].ToString();
                 var startDate = DateOnly.FromDateTime((DateTime)reader["start_date"]);
                 var endDate = DateOnly.FromDateTime((DateTime)reader["end_date"]);
                 var budget = (decimal)reader["budget"];
