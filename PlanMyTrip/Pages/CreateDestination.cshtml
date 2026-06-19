@@ -36,10 +36,13 @@
             <div class="mb-3">
                 <label class="form-label fw-semibold">Arrival Date</label>
                 <input asp-for="ArrivalDate" type="date" class="form-control" />
+                <span asp-validation-for="ArrivalDate" class="text-danger small"></span>          
+
             </div>
             <div class="mb-4">
                 <label class="form-label fw-semibold">Departure Date</label>
                 <input asp-for="DepartureDate" type="date" class="form-control" />
+                <span asp-validation-for="DepartureDate" class="text-danger small"></span>
             </div>
             <div class="d-grid">
                 <button type="submit" class="btn btn-primary">

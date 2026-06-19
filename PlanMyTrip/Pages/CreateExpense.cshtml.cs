@@ -41,11 +41,23 @@ namespace PlanMyTrip.Pages
             if (userId == null)
                 return RedirectToPage("/LogIn");
 
+            var trip = _tripRepository.GetById(TripId);
+            if (trip == null)
+                return RedirectToPage("/TotalExpense");
+
+            DateOnly expenseDate = DateOnly.FromDateTime(Date);
+            if (expenseDate < trip.StartDate || expenseDate > trip.EndDate)
+            {
+                TempData["DateError"] = $"Date must be between {trip.StartDate:dd MMM yyyy} and {trip.EndDate:dd MMM yyyy}.";
+                return RedirectToPage();
+            }
+
             var expense = new Expense(0, Amount, DateOnly.FromDateTime(Date), Category, Description);
             expense.TripId = TripId;
             _expenseRepository.Add(expense);
 
             return RedirectToPage("/TotalExpense");
         }
+
     }
-}
+  }

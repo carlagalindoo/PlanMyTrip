@@ -1,5 +1,10 @@
 ﻿@page
 @model PlanMyTrip.Pages.CreateFlightModel
+@if (TempData["DateError"] != null)
+{
+    <div class="alert alert-danger">@TempData["DateError"]</div>
+    // This is for the date validation error message
+}
 @{
     ViewData["Title"] = "Add Flight";
 }
@@ -40,6 +45,7 @@
             <div class="mb-3">
                 <label class="form-label fw-semibold">Date</label>
                 <input asp-for="Date" type="date" class="form-control" />
+                <span asp-validation-for="Date" class="text-danger small"></span>
             </div>
             <div class="mb-4">
                 <label class="form-label fw-semibold">Price (€)</label>

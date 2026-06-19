@@ -42,6 +42,22 @@ namespace PlanMyTrip.Pages
             if (userId == null)
                 return RedirectToPage("/LogIn");
 
+
+            var trip = _tripRepository.GetById(TripId);
+            if (trip == null)
+            {
+                ModelState.AddModelError("", "Trip not found");
+                Trips = _tripRepository.GetAllByUserId(userId.Value);
+                return Page();
+            }
+
+            DateOnly flightDate = DateOnly.FromDateTime(Date);
+            if (flightDate < trip.StartDate || flightDate > trip.EndDate)
+            {
+                TempData["DateError"] = $"Date must be between {trip.StartDate:dd MMM yyyy} and {trip.EndDate:dd MMM yyyy}.";
+                return RedirectToPage();
+            }
+
             var flight = new Flight(0, FlightNumber, Origin, Destination, Date, Price);
             flight.TripId = TripId;
             _flightRepository.Add(flight);

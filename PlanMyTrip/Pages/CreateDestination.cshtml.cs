@@ -42,9 +42,32 @@ namespace PlanMyTrip.Pages
             if (userId == null)
                 return RedirectToPage("/LogIn");
 
-            var dest = new destination(0, TripId, Name, Country,
-                DateOnly.FromDateTime(ArrivalDate),
-                DateOnly.FromDateTime(DepartureDate));
+            var trip = _tripRepository.GetById(TripId);
+            if (trip == null)
+                return RedirectToPage("/TotalDestination");
+
+            DateOnly arrivalDate = DateOnly.FromDateTime(ArrivalDate);
+            DateOnly departureDate = DateOnly.FromDateTime(DepartureDate);
+
+            if (arrivalDate < trip.StartDate || arrivalDate > trip.EndDate)
+            {
+                TempData["DateError"] = $"Arrival date must be between {trip.StartDate:dd MMM yyyy} and {trip.EndDate:dd MMM yyyy}.";
+                return RedirectToPage();
+            }
+
+            if (departureDate < trip.StartDate || departureDate > trip.EndDate)
+            {
+                TempData["DateError"] = $"Departure date must be between {trip.StartDate:dd MMM yyyy} and {trip.EndDate:dd MMM yyyy}.";
+                return RedirectToPage();
+            }
+
+            if (departureDate < arrivalDate)
+            {
+                TempData["DateError"] = "Departure date cannot be before arrival date.";
+                return RedirectToPage();
+            }
+
+            var dest = new destination(0, TripId, Name, Country, arrivalDate, departureDate);
             dest.TripId = TripId;
             _destinationRepository.Add(dest);
 
